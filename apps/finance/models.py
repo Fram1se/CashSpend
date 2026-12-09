@@ -6,7 +6,7 @@ class Group(models.Model):
     description = models.TextField(blank=True)
     currency = models.CharField(max_length=3, default='RUB')
     owner = models.ForeignKey(User, on_delete=models.CASCADE, related_name='owned_groups')
-    members = models.ManyToManyField(User, through='Membership', related_name='groups')
+    members = models.ManyToManyField(User, through='Membership', related_name='finance_groups')
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
